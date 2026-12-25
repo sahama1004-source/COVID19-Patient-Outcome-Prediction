@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Patient Outcome Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #eef2f7;
+            color: #1e293b;
+        }
+
+        header {
+            background: #123b66;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #dbeafe;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #123b66;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #f8fafc;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            border-radius: 8px;
+        }
+
+        .note {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff7ed;
+            color: #9a3412;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>COVID-19 Patient Outcome Prediction</h1>
+    <p>Machine Learning Based Patient Outcome Analysis</p>
+</header>
+
+<div class="container">
+
+    <h2>Patient Information</h2>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div>
+                <label>USMER</label>
+                <select name="USMER" required>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Medical Unit</label>
+                <input type="number" name="MEDICAL_UNIT" min="1" max="13" value="1" required>
+            </div>
+
+            <div>
+                <label>Sex</label>
+                <select name="SEX" required>
+                    <option value="1">Female (Code 1)</option>
+                    <option value="2">Male (Code 2)</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Patient Type</label>
+                <select name="PATIENT_TYPE" required>
+                    <option value="1">Hospitalized (Code 1)</option>
+                    <option value="2">Outpatient (Code 2)</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Intubed</label>
+                <select name="INTUBED" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="97">Not Applicable</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Pneumonia</label>
+                <select name="PNEUMONIA" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Age</label>
+                <input type="number" name="AGE" min="0" max="120" value="40" required>
+            </div>
+
+            <div>
+                <label>Pregnant</label>
+                <select name="PREGNANT" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="97">Not Applicable</option>
+                    <option value="98">Not Applicable / Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Diabetes</label>
+                <select name="DIABETES" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>COPD</label>
+                <select name="COPD" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Asthma</label>
+                <select name="ASTHMA" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Immunosuppression</label>
+                <select name="INMSUPR" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Hypertension</label>
+                <select name="HIPERTENSION" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Other Disease</label>
+                <select name="OTHER_DISEASE" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Cardiovascular Disease</label>
+                <select name="CARDIOVASCULAR" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Obesity</label>
+                <select name="OBESITY" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Chronic Renal Disease</label>
+                <select name="RENAL_CHRONIC" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Tobacco Use</label>
+                <select name="TOBACCO" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="98">Unknown</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Classification Final</label>
+                <select name="CLASIFFICATION_FINAL" required>
+                    <option value="1">Code 1</option>
+                    <option value="2">Code 2</option>
+                    <option value="3">Code 3</option>
+                    <option value="4">Code 4</option>
+                    <option value="5">Code 5</option>
+                    <option value="6">Code 6</option>
+                    <option value="7">Code 7</option>
+                </select>
+            </div>
+
+            <div>
+                <label>ICU</label>
+                <select name="ICU" required>
+                    <option value="1">Yes</option>
+                    <option value="2">No</option>
+                    <option value="97">Not Applicable</option>
+                    <option value="99">Unknown</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Predict Patient Outcome</button>
+
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Prediction Result</h2>
+        <p><strong>Predicted Outcome:</strong> {{ result }}</p>
+        <p><strong>Model:</strong> Random Forest</p>
+        <p><strong>Predicted Mortality Probability:</strong> {{ probability }}%</p>
+    </div>
+    {% endif %}
+
+    <div class="note">
+        <strong>Research Disclaimer:</strong> This application is an educational
+        machine learning project using historical COVID-19 data. Predictions
+        are experimental and must not be used for medical diagnosis,
+        treatment decisions, or individual clinical assessment.
+    </div>
+
+</div>
+
+<footer>
+    COVID-19 ML Research Project | Patient Outcome Prediction
+</footer>
+
+</body>
+</html>
